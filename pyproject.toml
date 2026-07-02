@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heatbell"
+version = "0.1.0"
+description = "Open-source AI school-heat advisory and learning-continuity decision support for South Sudan and other LDCs"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "HeatBell contributors" }]
+keywords = ["climate", "heat", "education", "early-warning", "school", "decision-support", "digital-public-good", "south-sudan"]
+dependencies = [
+    "PyYAML>=6.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]
+
+[project.scripts]
+heatbell = "heatbell.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tom231826-svg/heatbell"
+Issues = "https://github.com/tom231826-svg/heatbell/issues"
+
+[tool.setuptools.packages.find]
+include = ["heatbell*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

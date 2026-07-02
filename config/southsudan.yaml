@@ -1,0 +1,81 @@
+# HeatBell country configuration — South Sudan (pilot)
+#
+# This single file is everything country-specific. To deploy HeatBell in
+# another country, copy this file, change the counties, thresholds, school
+# week and data sources, and run. No code changes are required
+# (see docs/deployment.md).
+
+country: South Sudan
+timezone: Africa/Juba
+
+forecast:
+  days: 7
+
+# School week used for the "school-week risk" view. Weekend heat still counts
+# toward the consecutive-day escalation rule (cumulative exposure does not
+# pause at weekends), but tiers, ranking and advice apply to school days.
+school_days: [Monday, Tuesday, Wednesday, Thursday, Friday]
+
+# Heat-index tiers in °C (NOAA heat index computed from forecast max
+# temperature and mean relative humidity).
+#
+# These are ILLUSTRATIVE PILOT-CALIBRATION DEFAULTS, informed by the US NWS
+# heat-index danger categories and WHO heat-health guidance
+# (https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health).
+# They MUST be reviewed and signed off by the Ministry of General Education
+# and Instruction and health authorities before any live use.
+#
+#   heat index <  36.0        -> normal    (normal operations)
+#   36.0 <= heat index < 39.0 -> elevated  (water-shade-rest protocol)
+#   39.0 <= heat index < 41.0 -> high      (morning classes 07:00-11:00, exam changes)
+#   heat index >= 41.0        -> extreme   (consider closure only as a last resort,
+#                                           with radio-lesson continuity)
+heat_tiers:
+  elevated: 36.0
+  high: 39.0
+  extreme: 41.0
+
+# Cumulative-exposure rule: if a county sees this many consecutive days at
+# tier "high" or above, its school-week tier is raised one level.
+escalation:
+  consecutive_high_days: 3
+
+# Deterministic ranking weights (all recorded in decision_log.json):
+#   score = severity * tier_rank(effective tier)          # 0..3
+#         + persistence * sum(tier_rank of each school day)
+#         + exposure * (county enrollment / max enrollment)
+ranking_weights:
+  severity: 100
+  persistence: 5
+  exposure: 20
+
+institutions:
+  - Ministry of General Education and Instruction
+  - South Sudan Meteorological Department
+  - Education Cluster South Sudan
+  - Ministry of Health
+
+data_sources:
+  - "Open-Meteo public forecast API (CC-BY 4.0, no key required)"
+  - "NOAA/NWS heat index equation (Rothfusz regression)"
+  - "County school enrollment: illustrative placeholder values pending HDX data
+    (HOTOSM education facilities, monthly refresh; SSSAMS enrollment, 2015)"
+
+# One entry per county seat town. Coordinates are the county seat (real
+# towns, approximate town-centre coordinates). `enrollment` is the estimated
+# number of enrolled learners used ONLY as an aggregate ranking weight —
+# every value below is ILLUSTRATIVE; replace with education-cluster data
+# (SSSAMS / EMIS) before piloting. No personal data is used anywhere.
+counties:
+  - { name: Juba,    state: Central Equatoria,       lat: 4.8517,  lon: 31.5825, enrollment: 120000 }  # illustrative, replace with cluster data
+  - { name: Malakal, state: Upper Nile,              lat: 9.5334,  lon: 31.6605, enrollment: 30000 }   # illustrative, replace with cluster data
+  - { name: Wau,     state: Western Bahr el Ghazal,  lat: 7.7028,  lon: 27.9897, enrollment: 65000 }   # illustrative, replace with cluster data
+  - { name: Bor,     state: Jonglei,                 lat: 6.2088,  lon: 31.5594, enrollment: 35000 }   # illustrative, replace with cluster data
+  - { name: Bentiu,  state: Unity,                   lat: 9.2333,  lon: 29.8333, enrollment: 28000 }   # illustrative, replace with cluster data
+  - { name: Aweil,   state: Northern Bahr el Ghazal, lat: 8.7681,  lon: 27.3872, enrollment: 60000 }   # illustrative, replace with cluster data
+  - { name: Torit,   state: Eastern Equatoria,       lat: 4.4133,  lon: 32.5678, enrollment: 25000 }   # illustrative, replace with cluster data
+  - { name: Yambio,  state: Western Equatoria,       lat: 4.5721,  lon: 28.3955, enrollment: 40000 }   # illustrative, replace with cluster data
+  - { name: Rumbek,  state: Lakes,                   lat: 6.8065,  lon: 29.6767, enrollment: 45000 }   # illustrative, replace with cluster data
+  - { name: Kuajok,  state: Warrap,                  lat: 8.3018,  lon: 27.9905, enrollment: 32000 }   # illustrative, replace with cluster data
+  - { name: Renk,    state: Upper Nile,              lat: 11.7500, lon: 32.7833, enrollment: 20000 }   # illustrative, replace with cluster data
+  - { name: Kapoeta, state: Eastern Equatoria,       lat: 4.7717,  lon: 33.5903, enrollment: 15000 }   # illustrative, replace with cluster data

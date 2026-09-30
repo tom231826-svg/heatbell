@@ -39,8 +39,7 @@ def test_unknown_provider_rejected(monkeypatch):
 
 def test_keys_select_providers(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
-    assert llm.active_provider() == "anthropic"
-    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    assert llm.active_provider() == "none"
     monkeypatch.setenv("OPENAI_API_KEY", "k")
     assert llm.active_provider() == "openai"
     monkeypatch.setenv("HEATBELL_LLM_PROVIDER", "none")

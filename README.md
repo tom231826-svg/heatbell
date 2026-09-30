@@ -105,15 +105,21 @@ ranking are plain arithmetic that an official can recheck by hand from
 `decision_log.json`. The AI sits **around** that core, is **optional**, and
 **degrades safely** (see [do-no-harm rules](#do-no-harm-rules)):
 
-- With `--llm` and an API key (`ANTHROPIC_API_KEY` or `OPENAI_API_KEY`;
-  optionally `HEATBELL_LLM_PROVIDER=anthropic|openai|none` and
-  `HEATBELL_LLM_MODEL`), HeatBell re-voices the radio script into more natural
+- With `--llm` and `OPENAI_API_KEY`, HeatBell uses `gpt-6-luna`
+  (`reasoning_effort=none`, bounded `max_completion_tokens`) to re-voice
+  the radio script into more natural
   broadcast prose — and writes it to a **separate** `radio_script_ai.md`.
 - The model receives tiers, counties and numbers as fixed facts. Its output is
   screened: directive closure language or a dropped at-risk county causes the
   AI version to be rejected outright.
 - No key, a provider outage, or a rejected output all fall back silently to
   the deterministic templates. A run is never blocked.
+
+`HEATBELL_LLM_PROVIDER=openai|anthropic|none` and `HEATBELL_LLM_MODEL` remain
+explicit overrides. Anthropic requires an explicit provider selection plus
+`ANTHROPIC_API_KEY`; it is never selected automatically. Without an OpenAI key,
+the default stays template-only. Clear old provider/model overrides to use Luna.
+See the [Luna API documentation](https://developers.openai.com/api/docs/models/gpt-6-luna).
 
 ## Do-no-harm rules
 
